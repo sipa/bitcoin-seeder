@@ -1,5 +1,6 @@
 #include "db.h"
 #include <stdlib.h>
+#include <algorithm>
 
 using namespace std;
 
@@ -164,10 +165,10 @@ void CAddrDb::GetIPs_(set<CNetAddr>& ips, uint64_t requestedFlags, int max, cons
   if (!goodIdFiltered.size())
     return;
 
-  if (max > goodIdFiltered.size() / 2)
-    max = goodIdFiltered.size() / 2;
-  if (max < 1)
-    max = 1;
+  // Small sets return every node, since sampling precedes IPv4/IPv6 split and half of tiny set may miss whole family.
+  // Floor of 8 keeps answers from shrinking when ninth node joins.
+  size_t n = goodIdFiltered.size();
+  max = std::clamp<int>(max, 1, std::min<size_t>(n, std::max<size_t>(8, n / 2)));
 
   set<int> ids;
   while (ids.size() < max) {
