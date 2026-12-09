@@ -120,7 +120,7 @@ public:
         {"knownblock", required_argument, 0, 'K'},
         {"testnet", no_argument, &fUseTestNet, 1},
         {"wipeban", no_argument, &fWipeBan, 1},
-        {"wipeignore", no_argument, &fWipeBan, 1},
+        {"wipeignore", no_argument, &fWipeIgnore, 1},
         {"nodns", no_argument, &fNoDNS, 1},
         {"zonefile", required_argument, 0, 'Z'},
         {"zone-interval", required_argument, 0, 'I'},
